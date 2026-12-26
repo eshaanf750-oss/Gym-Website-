@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>/* Refresh goes back to Home */ if ((performance.getEntriesByType('navigation')[0] || {}).type === 'reload') location.replace('/')</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How it works | BODYNEX</title>
+    <meta name="description" content="Make your plan, tick every day and fill the 180-day board." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BODYNEX" />
+    <meta property="og:title" content="BODYNEX | Your transformation starts here" />
+    <meta property="og:description" content="Make your own 6-month plan and tick off every workout, meal and habit, day by day." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <!--seo-->
+    <!-- Logo intro. Inline so it covers the very first paint. Shown once per visit and on reload; skipped for reduced motion and without JavaScript. -->
+    <script>
+      try {
+        var nav = performance.getEntriesByType('navigation')[0]
+        if ((!sessionStorage.getItem('bodynex-intro') || (nav && nav.type === 'reload')) && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro')
+        sessionStorage.setItem('bodynex-intro', '1')
+      } catch (e) {}
+    </script>
+    <style>
+      html { background: #000000; }
+      #intro { display: none; position: fixed; inset: 0; z-index: 100; overflow: hidden; }
+      .intro #intro, #intro.out { display: grid; place-items: center; }
+      #intro.out { pointer-events: none; }
+      #intro > i { position: absolute; inset: 0; background: radial-gradient(50% 50% at 50% 50%, #0d2405, #000000 75%); transition: transform .75s cubic-bezier(.75,0,.2,1); }
+      #intro > .l { clip-path: polygon(0 0, 59% 0, 43% 100%, 0 100%); }
+      #intro > .r { clip-path: polygon(58% 0, 100% 0, 100% 100%, 42% 100%); }
+      #intro > .cut-line { background: #7cf01a; clip-path: polygon(57.8% 0, 58.2% 0, 42.2% 100%, 41.8% 100%); transform: translateY(-101%); transition: transform .28s ease-in, opacity .3s .3s; }
+      #intro.out > .l { transform: translateX(-60%); transition-delay: .2s; }
+      #intro.out > .r { transform: translateX(60%); transition-delay: .2s; }
+      #intro.out > .cut-line { transform: none; opacity: 0; }
+      #intro > div { position: relative; width: min(70vw, 380px); opacity: 0; }
+      #intro.go > div { opacity: 1; }
+      #intro.go.out > div { opacity: 0; transform: scale(1.25); transition: opacity .22s, transform .3s ease-in; }
+      #intro img { display: block; width: 100%; height: auto; }
+      #intro .mark { position: relative; }
+      #intro .mark b { position: absolute; inset: 0; background: linear-gradient(110deg, transparent 40%, #ffffffd9 50%, transparent 60%) no-repeat 130% 0 / 300% 100%; -webkit-mask: url(/img/symbol-420.webp) center / 100% 100%; mask: url(/img/symbol-420.webp) center / 100% 100%; }
+      #intro .name { margin-top: 18px; }
+      #intro u { display: block; height: 3px; margin-top: 22px; background: #7cf01a; box-shadow: 0 0 18px #7cf01a; transform: scaleX(0); }
+      #intro.go .mark { animation: i-mark .65s cubic-bezier(.2,.9,.2,1) both; }
+      #intro.go .mark b { animation: i-shine .8s .55s ease-in-out both; }
+      #intro.go .name { animation: i-name .6s .35s cubic-bezier(.2,.8,.2,1) both; }
+      #intro.go u { animation: i-line 1.2s .45s cubic-bezier(.5,0,.1,1) both; }
+      @keyframes i-mark { from { transform: scale(1.7); opacity: 0; } }
+      @keyframes i-shine { from { background-position: 130% 0; } to { background-position: -30% 0; } }
+      @keyframes i-name { from { clip-path: inset(0 100% 0 0); transform: translateX(-24px); } to { clip-path: inset(0); } }
+      @keyframes i-line { to { transform: none; } }
+      /* The hero waits behind the intro, then plays as the panels open. */
+      .intro #root * { animation-play-state: paused !important; }
+    </style>
+    <noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
+  </head>
+  <body>
+    <div id="intro" aria-hidden="true">
+      <i class="l"></i><i class="r"></i><i class="cut-line"></i>
+      <div>
+        <div class="mark"><img src="/img/symbol-420.webp" width="420" height="226" alt="" /><b></b></div>
+        <img class="name" src="/img/text-440.webp" width="440" height="59" alt="" /><u></u>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var root = document.documentElement, el = document.getElementById('intro'), done = false
+        if (!root.classList.contains('intro')) return el.remove()
+        function open() {
+          if (done) return
+          done = true
+          el.classList.add('out')
+          root.classList.remove('intro')
+          dispatchEvent(new Event('introdone'))
+          setTimeout(function () { el.remove() }, 1000)
+        }
+        var started = false
+        function go() {
+          if (started) return
+          started = true
+          el.classList.add('go')
+          setTimeout(open, 1750)
+        }
+        // Wait for the logo, but never longer than one second.
+        Promise.all([].map.call(el.querySelectorAll('img'), function (i) { return i.decode() })).then(go, go)
+        setTimeout(go, 1000)
+        el.addEventListener('pointerdown', open)
+        addEventListener('keydown', open, { once: true })
+      })()
+    </script>
+    <div id="root" data-page="how-it-works"><!--app--></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

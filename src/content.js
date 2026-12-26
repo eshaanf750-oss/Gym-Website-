@@ -1,6 +1,6 @@
 import { loginOn } from './config.js'
 
-export const nav = [['Home', '/#home'], ['How it works', '/#about'], ['Programs', '/#programs'], ['Exercises', '/#workouts'], ['FAQ', '/#faq']]
+export const nav = [['Home', '/'], ['How it works', '/how-it-works/'], ['Programs', '/programs/'], ['Exercises', '/workouts/'], ['FAQ', '/faq/']]
 
 export const workouts = [
   { key: 'chest', name: 'Chest', noun: 'Chest', safe: 'Stop short of any pinching at the front of the shoulder. Use a spotter for heavy bench press.' },

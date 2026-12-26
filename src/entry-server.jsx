@@ -7,7 +7,7 @@ import { pages } from './pages.jsx'
 
 export { faqs } from './content.js'
 export { pages }
-export const render = () => renderToString(<StrictMode><App /></StrictMode>)
+export const render = (page) => renderToString(<StrictMode><App page={page} /></StrictMode>)
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 export const ldScript = (graph) => (graph.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>` : '')

@@ -25,5 +25,5 @@ const staticPages = {
 export default defineConfig(({ isSsrBuild }) => ({
   appType: 'mpa',
   plugins: [react(), tailwindcss(), staticPages],
-  build: { copyPublicDir: !isSsrBuild, rollupOptions: { input: { home: 'index.html', plan: 'plan/index.html', account: 'account/index.html', page: 'page.html' } } },
+  build: { copyPublicDir: !isSsrBuild, rollupOptions: { input: { home: 'index.html', plan: 'plan/index.html', account: 'account/index.html', page: 'page.html', how: 'how-it-works/index.html', programs: 'programs/index.html', workouts: 'workouts/index.html', faq: 'faq/index.html' } } },
 }))

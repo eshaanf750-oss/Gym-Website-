@@ -17,6 +17,13 @@ export function Shell({ children }) {
   )
 }
 
-export default function App() {
-  return <Shell><Hero /><Programs /><Exercises /><Board /><Finish /><Faq /></Shell>
+const screens = {
+  'how-it-works': <Board />,
+  programs: <Programs />,
+  workouts: <Exercises />,
+  faq: <Faq />,
+}
+
+export default function App({ page = 'home' }) {
+  return <Shell>{screens[page] ? <div className="pt-[70px]">{screens[page]}</div> : <><Hero /><Finish /></>}</Shell>
 }
