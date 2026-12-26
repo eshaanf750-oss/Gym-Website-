@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="ur-Latn"><head><meta charset="utf-8"><title>BODYNEX logo round 2</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}body{margin:0;background:#0c0d0c;color:#f4f6f2;font:17px/1.5 Archivo,"Segoe UI",sans-serif}
+header,section{padding:clamp(32px,5vw,64px) max(5vw,16px)}header{padding-bottom:10px}h1,h2{font-stretch:120%;line-height:1.1;margin:0 0 10px}h1{font-size:clamp(30px,4vw,46px)}h2{font-size:30px}p{margin:0;max-width:60ch;color:#b9bfb5}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding:24px max(5vw,16px) 64px}
+article{background:#171917;border-radius:22px;overflow:hidden}
+.st{display:grid;place-items:center;gap:26px;padding:52px 24px 40px;background:radial-gradient(70% 90% at 50% 30%,#31362f,#151715)}
+.st>svg:first-child{width:min(230px,58%)}.st>svg:last-child{width:min(330px,86%)}.tx{display:flex;gap:20px;align-items:center;padding:24px}.tx div{flex:1}.tx svg{width:52px;flex:none;background:#0c0d0c;border-radius:13px;padding:8px}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}}</style></head><body>
+<header><h1>Naye logo symbols</h1><p>BODYNEX ka text wahi hai. Sirf symbol naya hai. Jo pasand ho us ka number bata dein.</p></header><main id="m"></main>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="w" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b4bab0"/></linearGradient><linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dcff6a"/><stop offset="1" stop-color="#9fdc00"/></linearGradient></defs></svg>
+<script>{const acc='#c6ff2e';
+const L=['<path d="M0 10H44L56 22V40L46 50L56 60V78L44 90H0ZM0 50H46"/>','<path d="M14 10H42L56 24V76L42 90H14L0 76V24Z"/>','<path d="M0 10H40L56 26V74L40 90H0Z"/>','<path d="M0 3.5V36L14 50H42L56 36V3.5M28 50V96.5"/>',
+'<path d="M0 3.5V96.5M56 3.5V96.5"/><path stroke="none" fill="currentColor" d="M-6.5 3.5H9L62.5 96.5H47Z"/>','<path d="M-6.5 10H56M-6.5 50H46M-6.5 90H56"/>',
+`<path stroke="none" fill="currentColor" d="M-6.5 3.5H11L62.5 96.5H45Z"/><path stroke="none" fill="${acc}" d="M-6.5 96.5H11L75.5 -20H58Z"/>`];
+const word='<svg viewBox="-8 -22 590 120" role="img" aria-label="BODYNEX" fill="none" stroke="currentColor" stroke-width="13">'+L.map((p,i)=>`<g transform="translate(${i*84} 0)">${p}</g>`).join('')+'</svg>';
+const W='fill="url(#w)"',G='fill="url(#l)"',D='fill="#7d847a"';
+const A=[
+['Speed B','Aage ki taraf jhuka hua B, do ribbons se bana. Speed aur momentum. Yeh meri pehli pasand hai.',`<g transform="translate(20 0) skewX(-12)"><path ${W} d="M12 8H78L100 29V39L82 56H46L60 40H74L80 34V31L73 25H29Z"/><path ${G} d="M12 112H84L106 91V80L86 61H41L27 77H77L86 85V88L77 95H29Z"/><path ${D} d="M12 14L28 30V56L12 73Z"/></g>`],
+['X Athlete','Text wala X ek kamyab athlete ban gaya: baazu upar, lime line body ki energy. Symbol seedha aapke text se nikla hai.',`<path ${W} d="M6 20H29L64 60L104 114H79L48 76Z"/><path ${G} d="M116 4H93L53 60L16 114H41L72 76Z"/><circle cx="59" cy="22" r="12" ${W}/>`],
+['Power N','N ke beech mein lime bijli. Energy aur strength, door se bhi saaf.',`<path ${W} d="M8 20L28 8V100L8 112Z"/><path ${W} d="M92 20L112 8V100L92 112Z"/><path ${G} d="M34 8H60L66 46H86L82 112L54 68H36Z"/>`],
+['Forward B','B do forward arrows se bana hai. Simple, modern, app icon ke liye behtareen.',`<path ${W} d="M16 8H36V112H16Z"/><path ${W} d="M43 8H62L98 34L62 58H43V41H57L68 33L57 25H43Z"/><path ${G} d="M43 62H64L106 88L64 112H43V95H59L74 87L59 79H43Z"/>`]];
+document.getElementById('m').innerHTML=A.map((a,i)=>{const s=`<svg viewBox="0 0 120 120" role="img" aria-label="${a[0]}">${a[2]}</svg>`;return `<article><div class="st">${s}${word}</div><div class="tx"><div><h2>${i+1}. ${a[0]}</h2><p>${a[1]}</p></div>${s}</div></article>`}).join('')}</script></body></html>
